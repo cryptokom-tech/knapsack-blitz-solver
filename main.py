@@ -148,8 +148,13 @@ def _solve_case(raw, W):
 
 
 def main():
-    in_dir = "/input"
-    out_dir = "/output"
+    # The harness mounts the case at /input and expects answers at /output;
+    # it also sets MAKEFUN_INPUT_DIR / MAKEFUN_OUTPUT_DIR to those paths
+    # (in a container: /input and /output themselves; on the process driver:
+    # the host directories).  Read the variables first so the program works
+    # under either driver.
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     names = os.listdir(in_dir)
     in_path = os.path.join(in_dir, names[0])
     stem = names[0][:-3] if names[0].endswith(".in") else names[0]
